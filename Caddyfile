@@ -1,0 +1,48 @@
+{
+	skip_install_trust
+	auto_https off
+
+	frankenphp
+}
+
+# Coolify / Traefik terminate TLS. Listen on HTTP :8080 only.
+:8080 {
+	log {
+		format filter {
+			request>uri query {
+				replace authorization REDACTED
+			}
+		}
+	}
+
+	encode zstd gzip
+
+	# Symfony API, EasyAdmin, login/logout, bundle assets, uploaded files.
+	@backend path /api* /admin* /login* /logout* /bundles* /uploads*
+	handle @backend {
+		root * /app/public
+
+		@phpRoute {
+			not file {path}
+		}
+		rewrite @phpRoute index.php
+
+		@frontController path index.php
+		php @frontController {
+			worker {
+				file /app/public/index.php
+			}
+		}
+
+		file_server {
+			hide *.php
+		}
+	}
+
+	# Built Vue SPA (history mode).
+	handle {
+		root * /app/client-dist
+		try_files {path} /index.html
+		file_server
+	}
+}

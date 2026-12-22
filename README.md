@@ -90,3 +90,5 @@ Le conteneur Postgres publie le port **5434** sur la machine, pour laisser le 54
 ## Production (paris-colere.org)
 
 Guide pas à pas (nginx + Docker sur Debian 12) : **[deploy/README.md](deploy/README.md)**.
+
+Coolify (une seule application Dockerfile, API + SPA) : **[DEPLOY_COOLIFY.md](DEPLOY_COOLIFY.md)**.

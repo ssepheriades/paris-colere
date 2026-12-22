@@ -1,0 +1,45 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+.github
+
+# IDE / OS
+.idea
+.vscode
+**/.DS_Store
+**/Thumbs.db
+
+# Secrets and local env (committed Symfony defaults stay in the context)
+**/.env.local
+**/.env.*.local
+**/.env.local.php
+**/.env.local.example
+**/.env.dev
+**/.env.test
+deploy/.env
+**/*.pem
+**/*.key
+
+# Local data and dependency trees rebuilt in the image
+.data
+**/node_modules
+**/vendor
+**/var
+client/dist
+api/public/bundles
+api/public/uploads
+
+# Tests and docs not needed at runtime
+api/tests
+**/*.md
+LICENSE
+
+# Existing Compose / VPS deploy files (Coolify uses the root Dockerfile)
+**/compose.yaml
+**/compose.*.yaml
+**/compose.*.yml
+**/docker-compose*.yml
+**/docker-compose*.yaml
+api/Dockerfile
+api/.dockerignore
