@@ -203,28 +203,19 @@
                       </blockquote>
                     </div>
 
-                    <a
+                    <v-chip
                       v-else-if="httpUrl(source.url)"
-                      class="affair-link-card"
+                      append-icon="mdi-open-in-new"
+                      color="primary"
                       :href="httpUrl(source.url) ?? undefined"
                       rel="noopener noreferrer"
+                      size="small"
                       target="_blank"
+                      :title="source.title || source.url"
+                      variant="tonal"
                     >
-                      <img
-                        v-if="httpsUrl(source.thumbnailUrl)"
-                        alt=""
-                        class="affair-link-thumb"
-                        :src="httpsUrl(source.thumbnailUrl) ?? undefined"
-                        @error="hideBrokenImage"
-                      >
-                      <span class="affair-link-body">
-                        <span v-if="source.authorName || source.title" class="affair-link-site">
-                          {{ source.authorName || hostLabel(source.url) }}
-                        </span>
-                        <span class="affair-link-title">{{ source.title || hostLabel(source.url) }}</span>
-                        <span v-if="source.embedText" class="affair-link-excerpt">{{ source.embedText }}</span>
-                      </span>
-                    </a>
+                      {{ hostLabel(source.url) }}
+                    </v-chip>
                   </template>
                 </div>
               </v-card-text>
@@ -376,13 +367,6 @@
     return new URL(url).hostname.replace(/^www\./, '')
   }
 
-  function hideBrokenImage (event: Event) {
-    const image = event.target
-    if (image instanceof HTMLImageElement) {
-      image.hidden = true
-    }
-  }
-
   function videoEmbedSrc (source: Source): string | null {
     const id = source.externalId
     if (!id) {
@@ -458,7 +442,8 @@
   }
 
   .theme-chips,
-  .type-chips {
+  .type-chips,
+  .affair-sources {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -614,9 +599,6 @@
   }
 
   .affair-sources {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
     margin-top: 0.9rem;
   }
 
@@ -686,70 +668,4 @@
     max-width: 100%;
   }
 
-  .affair-link-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    color: inherit;
-    text-decoration: none;
-    background: #fffcf8;
-    border: 1px solid #e7dfd4;
-    border-radius: 4px;
-  }
-
-  .affair-link-card:hover {
-    border-color: rgb(var(--v-theme-primary));
-  }
-
-  .affair-link-card:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
-    outline-offset: 2px;
-  }
-
-  .affair-link-thumb {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    background: #f6f1ea;
-  }
-
-  .affair-link-thumb[hidden] {
-    display: none;
-  }
-
-  .affair-link-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.8rem 0.95rem 0.9rem;
-  }
-
-  .affair-link-site {
-    color: rgb(var(--v-theme-primary));
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
-  .affair-link-title {
-    color: #2a2420;
-    font-family: Fraunces, serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .affair-link-excerpt {
-    display: -webkit-box;
-    overflow: hidden;
-    color: #6b6560;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
 </style>
