@@ -1,4 +1,4 @@
-# Mise en production — paris-colere.org
+# Mise en production — paris-tenu.org
 
 Deux variantes :
 
@@ -7,12 +7,12 @@ Deux variantes :
 | **FrankenPHP** (recommandé si vos autres projets utilisent déjà FrankenPHP) | `compose.frankenphp.yaml`, `deploy-frankenphp.sh` | Caddy dans le conteneur (80/443), client Vue monté dans l’image |
 | **nginx devant Docker** | `compose.server.yaml`, `deploy.sh` | TLS et statiques sur nginx, API en `127.0.0.1:9080` |
 
-Le client appelle l’API en `/api` (URLs relatives) : tout doit être servi sous **https://paris-colere.org**.
+Le client appelle l’API en `/api` (URLs relatives) : tout doit être servi sous **https://paris-tenu.org**.
 
 ## FrankenPHP — enchaînement après le clone
 
-1. **`deploy/.env`** complet (`APP_SECRET`, `POSTGRES_PASSWORD`, `ADMIN_*`, `SERVER_NAME=paris-colere.org`).
-2. **DNS** : enregistrement **A** `paris-colere.org` → IP du VPS (Caddy obtient Let’s Encrypt sur le port 80).
+1. **`deploy/.env`** complet (`APP_SECRET`, `POSTGRES_PASSWORD`, `ADMIN_*`, `SERVER_NAME=paris-tenu.org`).
+2. **DNS** : enregistrement **A** `paris-tenu.org` → IP du VPS (Caddy obtient Let’s Encrypt sur le port 80).
 3. **Postgres** : `./deploy/scripts/db-up.sh` (si pas déjà fait).
 4. **Stack complète** : `./deploy/scripts/deploy-frankenphp.sh` (build Vue + `docker compose` prod).
 5. **Admin** :
@@ -25,7 +25,7 @@ docker compose -f compose.yaml -f compose.prod.yaml -f ../deploy/compose.franken
 
 6. **Ports 80/443** : doivent être libres pour ce compose (ou alignés sur la convention de vos autres stacks FrankenPHP). Si un reverse proxy central occupe déjà 443, utilisez la variante nginx + `compose.server.yaml` ou publiez ce conteneur sur un port interne comme vos autres apps.
 
-Volumes persistants : Postgres (`database_data`), uploads admin (`paris_colere_uploads`), certificats Caddy (`caddy_data`).
+Volumes persistants : Postgres (`database_data`), uploads admin (`paris_tenu_uploads`), certificats Caddy (`caddy_data`).
 
 ## 1. DNS
 
@@ -36,7 +36,7 @@ Chez le registrar, pointer le domaine vers l’IP du VPS :
 | A | `@` | IP du VPS |
 | A | `www` | IP du VPS (optionnel, redirigé vers apex) |
 
-Attendre la propagation (`dig paris-colere.org +short`).
+Attendre la propagation (`dig paris-tenu.org +short`).
 
 ## 2. Prérequis sur le VPS
 
@@ -48,7 +48,7 @@ Comme vos autres stacks :
 - Node.js 20+ (build du client ; `npm run lint` demande Node 22 en local, le build prod suffit en 20)
 - Git, `rsync`
 
-Cloner le dépôt, par ex. `/srv/paris-colere`.
+Cloner le dépôt, par ex. `/srv/paris-tenu`.
 
 ### Phase 1 — clone + Postgres seulement
 
@@ -57,8 +57,8 @@ Sur le VPS :
 ```bash
 sudo mkdir -p /srv
 cd /srv
-git clone https://github.com/ssepheriades/paris-colere.git
-cd paris-colere
+git clone https://github.com/ssepheriades/paris-tenu.git
+cd paris-tenu
 git pull   # après chaque push depuis votre machine de dev
 
 cp deploy/env.example deploy/.env
@@ -79,10 +79,10 @@ Vérifier :
 cd api
 docker compose --env-file ../deploy/.env ps
 docker compose --env-file ../deploy/.env exec database \
-  psql -U app -d paris_colere -c 'SELECT version();'
+  psql -U app -d paris_tenu -c 'SELECT version();'
 ```
 
-(Les identifiants `app` / `paris_colere` suivent `deploy/.env`.)
+(Les identifiants `app` / `paris_tenu` suivent `deploy/.env`.)
 
 Ensuite : secrets complets, nginx, puis `./deploy/scripts/deploy.sh` pour l’API et le client.
 
@@ -106,12 +106,12 @@ openssl rand -hex 32   # APP_SECRET, POSTGRES_PASSWORD
 ## 4. nginx + certificat
 
 ```bash
-sudo cp deploy/nginx/paris-colere.org.conf /etc/nginx/sites-available/paris-colere.org
-sudo ln -sf /etc/nginx/sites-available/paris-colere.org /etc/nginx/sites-enabled/
+sudo cp deploy/nginx/paris-tenu.org.conf /etc/nginx/sites-available/paris-tenu.org
+sudo ln -sf /etc/nginx/sites-available/paris-tenu.org /etc/nginx/sites-enabled/
 # Commenter temporairement les blocs listen 443 ssl si certificats absents
 sudo nginx -t && sudo systemctl reload nginx
 
-sudo certbot --nginx -d paris-colere.org -d www.paris-colere.org
+sudo certbot --nginx -d paris-tenu.org -d www.paris-tenu.org
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -130,7 +130,7 @@ Ou à la main :
 
 ```bash
 cd client && npm ci && npm run build
-sudo rsync -a --delete client/dist/ /var/www/paris-colere.org/
+sudo rsync -a --delete client/dist/ /var/www/paris-tenu.org/
 
 cd api
 docker compose -f compose.yaml -f compose.prod.yaml -f ../deploy/compose.server.yaml \
@@ -157,12 +157,12 @@ Les fixtures (personnes, affaires, etc.) ne sont chargées qu’en **dev/test**.
 
 ## 7. Vérifications
 
-- https://paris-colere.org — client Vue
-- https://paris-colere.org/api — JSON-LD API Platform
-- https://paris-colere.org/admin — EasyAdmin (login)
+- https://paris-tenu.org — client Vue
+- https://paris-tenu.org/api — JSON-LD API Platform
+- https://paris-tenu.org/admin — EasyAdmin (login)
 
 ```bash
-curl -sI https://paris-colere.org/api | head
+curl -sI https://paris-tenu.org/api | head
 docker compose -f compose.yaml -f compose.prod.yaml -f ../deploy/compose.server.yaml \
   --env-file ../deploy/.env ps
 ```
@@ -174,11 +174,11 @@ git pull
 ./deploy/scripts/deploy.sh
 ```
 
-Les images Docker sont reconstruites ; Postgres et `paris_colere_uploads` (photos admin) persistent via volumes.
+Les images Docker sont reconstruites ; Postgres et `paris_tenu_uploads` (photos admin) persistent via volumes.
 
 ## Variante : FrankenPHP seul sur 443
 
-Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443 directement depuis `compose.yaml`, définir `SERVER_NAME=paris-colere.org` et laisser Caddy obtenir Let’s Encrypt (volumes `caddy_data`). Dans ce cas, ne pas utiliser `deploy/compose.server.yaml` ni le vhost nginx ; il faudrait en plus servir le build Vue (Caddy `file_server` ou image combinée). La variante nginx ci-dessus reste la plus proche d’un VPS multi-sites.
+Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443 directement depuis `compose.yaml`, définir `SERVER_NAME=paris-tenu.org` et laisser Caddy obtenir Let’s Encrypt (volumes `caddy_data`). Dans ce cas, ne pas utiliser `deploy/compose.server.yaml` ni le vhost nginx ; il faudrait en plus servir le build Vue (Caddy `file_server` ou image combinée). La variante nginx ci-dessus reste la plus proche d’un VPS multi-sites.
 
 ## Fichiers
 
@@ -186,6 +186,6 @@ Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443
 |---------|------|
 | `deploy/env.example` | Modèle de `deploy/.env` |
 | `deploy/compose.server.yaml` | Ports locaux, volume uploads, proxies Symfony |
-| `deploy/nginx/paris-colere.org.conf` | Site nginx |
+| `deploy/nginx/paris-tenu.org.conf` | Site nginx |
 | `deploy/scripts/deploy.sh` | Build client + compose prod |
 | `api/.env.prod` | CORS / DEFAULT_URI committés pour `APP_ENV=prod` |

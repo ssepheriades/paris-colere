@@ -24,7 +24,7 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Paris Colère')
+            ->setTitle('Paris Tenu')
             ->setLocales(['fr']);
     }
 

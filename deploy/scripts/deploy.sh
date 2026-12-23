@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-WEB_ROOT="${WEB_ROOT:-/var/www/paris-colere.org}"
+WEB_ROOT="${WEB_ROOT:-/var/www/paris-tenu.org}"
 ENV_FILE="${ENV_FILE:-$ROOT/deploy/.env}"
 
 if [[ ! -f "$ENV_FILE" ]]; then

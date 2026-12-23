@@ -6,14 +6,14 @@ services:
       SERVER_NAME: ${SERVER_NAME}
       DEFAULT_URI: https://${SERVER_NAME}
       SYMFONY_TRUSTED_PROXIES: ${SYMFONY_TRUSTED_PROXIES:-}
-      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https://paris-colere\.org$}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https://paris-tenu\.org$}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       API_TOKEN: ${API_TOKEN:-}
     volumes:
-      - paris_colere_uploads:/app/public/uploads
+      - paris_tenu_uploads:/app/public/uploads
       - ${CLIENT_DIST:-../client/dist}:/app/client-dist:ro
       - ./frankenphp/Caddyfile.prod:/etc/frankenphp/Caddyfile:ro
 
 volumes:
-  paris_colere_uploads:
+  paris_tenu_uploads:

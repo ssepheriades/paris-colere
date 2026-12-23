@@ -2,7 +2,7 @@
   <v-app>
     <v-app-bar border flat>
       <v-app-bar-title class="app-title">
-        <router-link to="/">Paris Colère</router-link>
+        <router-link to="/">Paris Tenu</router-link>
       </v-app-bar-title>
 
       <v-btn to="/affaires" variant="text">

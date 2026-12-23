@@ -1,5 +1,5 @@
 api_platform:
-    title: Paris Colère
+    title: Paris Tenu
     version: 1.0.0
     defaults:
         stateless: true

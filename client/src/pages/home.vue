@@ -5,7 +5,7 @@
 
       <div class="hero-inner">
         <p id="home-brand" class="brand reveal">
-          Paris Colère
+          Paris Tenu
         </p>
 
         <h1 class="headline reveal reveal-delay-1">

@@ -1,4 +1,4 @@
-# paris-colere
+# paris-tenu
 
 Scaffolded with Vuetify CLI.
 

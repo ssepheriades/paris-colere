@@ -17,4 +17,4 @@ docker compose \
   up -d database --wait
 
 echo "→ Postgres prêt (réseau Docker interne, pas de port publié en prod)."
-echo "  Test depuis un conteneur : docker compose --env-file $ENV_FILE exec database pg_isready -U \${POSTGRES_USER:-app} -d \${POSTGRES_DB:-paris_colere}"
+echo "  Test depuis un conteneur : docker compose --env-file $ENV_FILE exec database pg_isready -U \${POSTGRES_USER:-app} -d \${POSTGRES_DB:-paris_tenu}"

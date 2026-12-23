@@ -30,7 +30,7 @@ export const useAppStore = defineStore('app', () => {
       status.value = 'ok'
       if (body && typeof body === 'object') {
         const record = body as Record<string, unknown>
-        title.value = typeof record.title === 'string' ? record.title : 'Paris Colère'
+        title.value = typeof record.title === 'string' ? record.title : 'Paris Tenu'
         detail.value = typeof record['@id'] === 'string' ? record['@id'] : null
       }
     } catch (error) {
