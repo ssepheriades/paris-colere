@@ -1,4 +1,4 @@
-# Instructions agents — Paris Tenu
+# Instructions agents — Fluctuat Mergitur
 
 Source unique de vérité pour Grok Build / Cursor, Claude Code, Gemini CLI et Codex. Les fichiers `api/AGENTS.md` et `client/AGENTS.md` ne font que préciser le sous-projet. En cas de doute, ce fichier et le code du dépôt priment.
 
@@ -117,7 +117,7 @@ Il n’y a pas de php-cs-fixer ni de PHPStan configurés dans ce projet. Les cha
 - Backend Symfony (`root /app/public`) : `/api*`, `/admin*`, `/login*`, `/logout*`, `/bundles*`, `/uploads*`
 - Tout le reste : SPA Vue (`/app/client-dist`, `try_files` → `index.html`)
 
-Volume persistant Coolify : `/app/public/uploads`. Domaine : `paris-tenu.org`. Port application : `8080`. Health check : `GET /` sur 8080.
+Volume persistant Coolify : `/app/public/uploads`. Domaine : `fluctuatmergitur.fr`. Port application : `8080`. Health check : `GET /` sur 8080.
 
 Build pack Coolify : **Dockerfile** à la racine, pas Compose. Variables : noms seulement dans `DEPLOY_COOLIFY.md` (`APP_SECRET`, `DATABASE_URL`, `DEFAULT_URI`, `CORS_ALLOW_ORIGIN`, `API_TOKEN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SYMFONY_TRUSTED_PROXIES`). Après déploiement : migrations puis `app:create-admin` si besoin.
 

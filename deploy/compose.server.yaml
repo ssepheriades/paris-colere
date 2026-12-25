@@ -6,7 +6,7 @@ services:
       SERVER_NAME: ${SERVER_NAME}
       DEFAULT_URI: https://${SERVER_NAME}
       SYMFONY_TRUSTED_PROXIES: ${SYMFONY_TRUSTED_PROXIES:-127.0.0.0/8,REMOTE_ADDR}
-      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https://paris-tenu\.org$}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https://fluctuatmergitur\.fr$}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       API_TOKEN: ${API_TOKEN:-}

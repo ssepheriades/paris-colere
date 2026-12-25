@@ -1,4 +1,4 @@
-# Mise en production — paris-tenu.org
+# Mise en production — fluctuatmergitur.fr
 
 Deux variantes :
 
@@ -7,12 +7,12 @@ Deux variantes :
 | **FrankenPHP** (recommandé si vos autres projets utilisent déjà FrankenPHP) | `compose.frankenphp.yaml`, `deploy-frankenphp.sh` | Caddy dans le conteneur (80/443), client Vue monté dans l’image |
 | **nginx devant Docker** | `compose.server.yaml`, `deploy.sh` | TLS et statiques sur nginx, API en `127.0.0.1:9080` |
 
-Le client appelle l’API en `/api` (URLs relatives) : tout doit être servi sous **https://paris-tenu.org**.
+Le client appelle l’API en `/api` (URLs relatives) : tout doit être servi sous **https://fluctuatmergitur.fr**.
 
 ## FrankenPHP — enchaînement après le clone
 
-1. **`deploy/.env`** complet (`APP_SECRET`, `POSTGRES_PASSWORD`, `ADMIN_*`, `SERVER_NAME=paris-tenu.org`).
-2. **DNS** : enregistrement **A** `paris-tenu.org` → IP du VPS (Caddy obtient Let’s Encrypt sur le port 80).
+1. **`deploy/.env`** complet (`APP_SECRET`, `POSTGRES_PASSWORD`, `ADMIN_*`, `SERVER_NAME=fluctuatmergitur.fr`).
+2. **DNS** : enregistrement **A** `fluctuatmergitur.fr` → IP du VPS (Caddy obtient Let’s Encrypt sur le port 80).
 3. **Postgres** : `./deploy/scripts/db-up.sh` (si pas déjà fait).
 4. **Stack complète** : `./deploy/scripts/deploy-frankenphp.sh` (build Vue + `docker compose` prod).
 5. **Admin** :
@@ -36,7 +36,7 @@ Chez le registrar, pointer le domaine vers l’IP du VPS :
 | A | `@` | IP du VPS |
 | A | `www` | IP du VPS (optionnel, redirigé vers apex) |
 
-Attendre la propagation (`dig paris-tenu.org +short`).
+Attendre la propagation (`dig fluctuatmergitur.fr +short`).
 
 ## 2. Prérequis sur le VPS
 
@@ -48,7 +48,7 @@ Comme vos autres stacks :
 - Node.js 20+ (build du client ; `npm run lint` demande Node 22 en local, le build prod suffit en 20)
 - Git, `rsync`
 
-Cloner le dépôt, par ex. `/srv/paris-tenu`.
+Cloner le dépôt, par ex. `/srv/fluctuat-mergitur`.
 
 ### Phase 1 — clone + Postgres seulement
 
@@ -57,8 +57,8 @@ Sur le VPS :
 ```bash
 sudo mkdir -p /srv
 cd /srv
-git clone https://github.com/ssepheriades/paris-tenu.git
-cd paris-tenu
+git clone https://github.com/ssepheriades/fluctuat-mergitur.git
+cd fluctuat-mergitur
 git pull   # après chaque push depuis votre machine de dev
 
 cp deploy/env.example deploy/.env
@@ -106,12 +106,12 @@ openssl rand -hex 32   # APP_SECRET, POSTGRES_PASSWORD
 ## 4. nginx + certificat
 
 ```bash
-sudo cp deploy/nginx/paris-tenu.org.conf /etc/nginx/sites-available/paris-tenu.org
-sudo ln -sf /etc/nginx/sites-available/paris-tenu.org /etc/nginx/sites-enabled/
+sudo cp deploy/nginx/fluctuatmergitur.fr.conf /etc/nginx/sites-available/fluctuatmergitur.fr
+sudo ln -sf /etc/nginx/sites-available/fluctuatmergitur.fr /etc/nginx/sites-enabled/
 # Commenter temporairement les blocs listen 443 ssl si certificats absents
 sudo nginx -t && sudo systemctl reload nginx
 
-sudo certbot --nginx -d paris-tenu.org -d www.paris-tenu.org
+sudo certbot --nginx -d fluctuatmergitur.fr -d www.fluctuatmergitur.fr
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -130,7 +130,7 @@ Ou à la main :
 
 ```bash
 cd client && npm ci && npm run build
-sudo rsync -a --delete client/dist/ /var/www/paris-tenu.org/
+sudo rsync -a --delete client/dist/ /var/www/fluctuatmergitur.fr/
 
 cd api
 docker compose -f compose.yaml -f compose.prod.yaml -f ../deploy/compose.server.yaml \
@@ -157,12 +157,12 @@ Les fixtures (personnes, affaires, etc.) ne sont chargées qu’en **dev/test**.
 
 ## 7. Vérifications
 
-- https://paris-tenu.org — client Vue
-- https://paris-tenu.org/api — JSON-LD API Platform
-- https://paris-tenu.org/admin — EasyAdmin (login)
+- https://fluctuatmergitur.fr — client Vue
+- https://fluctuatmergitur.fr/api — JSON-LD API Platform
+- https://fluctuatmergitur.fr/admin — EasyAdmin (login)
 
 ```bash
-curl -sI https://paris-tenu.org/api | head
+curl -sI https://fluctuatmergitur.fr/api | head
 docker compose -f compose.yaml -f compose.prod.yaml -f ../deploy/compose.server.yaml \
   --env-file ../deploy/.env ps
 ```
@@ -178,7 +178,7 @@ Les images Docker sont reconstruites ; Postgres et `paris_tenu_uploads` (photos 
 
 ## Variante : FrankenPHP seul sur 443
 
-Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443 directement depuis `compose.yaml`, définir `SERVER_NAME=paris-tenu.org` et laisser Caddy obtenir Let’s Encrypt (volumes `caddy_data`). Dans ce cas, ne pas utiliser `deploy/compose.server.yaml` ni le vhost nginx ; il faudrait en plus servir le build Vue (Caddy `file_server` ou image combinée). La variante nginx ci-dessus reste la plus proche d’un VPS multi-sites.
+Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443 directement depuis `compose.yaml`, définir `SERVER_NAME=fluctuatmergitur.fr` et laisser Caddy obtenir Let’s Encrypt (volumes `caddy_data`). Dans ce cas, ne pas utiliser `deploy/compose.server.yaml` ni le vhost nginx ; il faudrait en plus servir le build Vue (Caddy `file_server` ou image combinée). La variante nginx ci-dessus reste la plus proche d’un VPS multi-sites.
 
 ## Fichiers
 
@@ -186,6 +186,6 @@ Si ce VPS n’a **pas** nginx devant (projet isolé), vous pouvez publier 80/443
 |---------|------|
 | `deploy/env.example` | Modèle de `deploy/.env` |
 | `deploy/compose.server.yaml` | Ports locaux, volume uploads, proxies Symfony |
-| `deploy/nginx/paris-tenu.org.conf` | Site nginx |
+| `deploy/nginx/fluctuatmergitur.fr.conf` | Site nginx |
 | `deploy/scripts/deploy.sh` | Build client + compose prod |
 | `api/.env.prod` | CORS / DEFAULT_URI committés pour `APP_ENV=prod` |

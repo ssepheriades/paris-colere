@@ -1,4 +1,4 @@
-# Paris Tenu
+# Fluctuat Mergitur
 
 API Symfony 8.1 (API Platform) et client Vue 3 + Vuetify. L’administration EasyAdmin est sur l’API, protégée par un formulaire de connexion. La lecture de `/api` est publique ; les écritures de contenu exigent un jeton (voir plus bas).
 
@@ -87,7 +87,7 @@ make docker
 
 Le conteneur Postgres publie le port **5434** sur la machine, pour laisser le 5432 au cluster local et le 5433 au cluster Debian. L’API Docker écoute en HTTPS sur le port 443.
 
-## Production (paris-tenu.org)
+## Production (fluctuatmergitur.fr)
 
 Guide pas à pas (nginx + Docker sur Debian 12) : **[deploy/README.md](deploy/README.md)**.
 

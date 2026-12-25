@@ -22,8 +22,8 @@ Set these on the Coolify application (names only; generate real values yourself)
 
 - `APP_SECRET`
 - `DATABASE_URL` — PostgreSQL URL for a Coolify Postgres resource, for example `postgresql://USER:PASSWORD@HOST:5432/DB?serverVersion=17&charset=utf8`
-- `DEFAULT_URI` — public site URL, for example `https://paris-tenu.org`
-- `CORS_ALLOW_ORIGIN` — allowed origin regex, for example `^https://paris-tenu\.org$`
+- `DEFAULT_URI` — public site URL, for example `https://fluctuatmergitur.fr`
+- `CORS_ALLOW_ORIGIN` — allowed origin regex, for example `^https://fluctuatmergitur\.fr$`
 - `API_TOKEN` — Bearer token for `/api` writes; leave empty to disable token writes
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — used by `app:create-admin`
 - `SYMFONY_TRUSTED_PROXIES` — set to `REMOTE_ADDR` behind Coolify Traefik (image default)
